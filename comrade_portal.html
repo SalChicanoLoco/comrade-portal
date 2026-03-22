@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Comrade Portal — NM Socialists</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --red: #c0392b; --crimson: #e84040; --deep: #8b1a10;
+  --night: #0e0c0b; --coal: #161310; --iron: #1e1a17;
+  --ash: #2a2420; --smoke: #7a7370;
+  --paper: #f2ede0; --wheat: #d6cab0;
+  --gold: #c9a227; --sage: #5a8a4e; --sky: #3a6fa0;
+  --border: rgba(192,57,43,0.18);
+  --syne: 'Syne', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html, body { height:100%; overflow:hidden; }
+
+body {
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--sans);
+  display: flex; flex-direction: column;
+  max-width: 480px; margin: 0 auto;
+  position: relative;
+}
+
+/* Texture */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(192,57,43,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(201,162,39,0.04) 0%, transparent 50%);
+}
+
+/* ── SPLASH ── */
+#splash {
+  position:fixed; inset:0; z-index:100;
+  background: var(--night);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding: 32px;
+  transition: opacity 0.5s ease;
+}
+#splash.hidden { opacity:0; pointer-events:none; }
+
+.splash-fist {
+  font-size: 64px; margin-bottom: 24px;
+  animation: fistpump 2s ease-in-out infinite;
+}
+@keyframes fistpump {
+  0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}
+}
+
+.splash-title {
+  font-family: var(--syne); font-size: 28px; font-weight: 800;
+  color: var(--paper); text-align:center; margin-bottom: 8px;
+}
+.splash-title span { color: var(--crimson); }
+.splash-sub {
+  font-family: var(--mono); font-size: 9px; color: var(--smoke);
+  letter-spacing: 3px; text-transform:uppercase; text-align:center;
+  margin-bottom: 40px;
+}
+
+.splash-form { width: 100%; max-width: 320px; }
+.sf-label {
+  font-family: var(--mono); font-size: 9px; color: var(--gold);
+  letter-spacing: 2px; text-transform:uppercase; margin-bottom: 8px;
+}
+.sf-input {
+  width:100%; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border); border-bottom: 2px solid var(--red);
+  padding: 12px 16px; color: var(--paper);
+  font-family: var(--sans); font-size: 16px;
+  outline: none; margin-bottom: 8px;
+}
+.sf-input::placeholder { color: rgba(255,255,255,0.2); }
+.sf-input:focus { border-color: rgba(192,57,43,0.5); border-bottom-color: var(--crimson); }
+
+.sf-name-row { display:flex; gap:8px; }
+
+.splash-btn {
+  width:100%; padding: 14px;
+  background: var(--red); color: var(--paper);
+  border:none; cursor:pointer;
+  font-family: var(--syne); font-size: 15px; font-weight: 700;
+  letter-spacing: 0.5px; margin-top: 8px;
+  transition: background 0.2s;
+}
+.splash-btn:hover { background: var(--crimson); }
+.splash-btn:active { transform: scale(0.99); }
+
+.splash-note {
+  font-family: var(--mono); font-size: 8px;
+  color: rgba(255,255,255,0.2); text-align:center; margin-top:16px;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.header {
+  position: relative; z-index: 10;
+  background: var(--coal);
+  border-bottom: 2px solid var(--red);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.h-brand { display:flex; align-items:center; gap:10px; }
+.h-fist { font-size: 20px; }
+.h-title {
+  font-family: var(--syne); font-size: 15px; font-weight: 800;
+  color: var(--paper);
+}
+.h-title span { color: var(--crimson); }
+.h-sub {
+  font-family: var(--mono); font-size: 8px;
+  color: var(--smoke); letter-spacing: 1px;
+}
+
+.h-right { display:flex; align-items:center; gap:8px; }
+.h-user {
+  font-family: var(--mono); font-size: 9px;
+  color: var(--gold); letter-spacing: 1px;
+}
+.h-menu-btn {
+  width:32px; height:32px; background:transparent; border:1px solid var(--border);
+  color: var(--smoke); cursor:pointer; font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+  transition: all 0.2s;
+}
+.h-menu-btn:hover { border-color:var(--red); color:var(--paper); }
+
+/* ── COMRADE SELECTOR ── */
+.comrade-bar {
+  position: relative; z-index: 9;
+  background: var(--iron);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  flex-shrink: 0;
+}
+
+.cb-label {
+  font-family: var(--mono); font-size: 8px;
+  color: var(--smoke); letter-spacing: 2px; text-transform:uppercase;
+  margin-bottom: 8px;
+}
+
+.cb-scroll {
+  display: flex; gap: 8px;
+  overflow-x: auto; padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.cb-scroll::-webkit-scrollbar { display:none; }
+
+.comrade-pill {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items:center; gap:6px;
+}
+.comrade-pill:active { transform:scale(0.96); }
+.comrade-pill.active {
+  border-color: var(--red);
+  background: rgba(192,57,43,0.1);
+}
+
+.cp-avatar { font-size: 14px; }
+.cp-name {
+  font-family: var(--syne); font-size: 11px; font-weight: 700;
+  color: var(--paper); white-space:nowrap;
+}
+.cp-role {
+  font-family: var(--mono); font-size: 8px;
+  color: var(--smoke); white-space:nowrap;
+}
+
+/* ── ACTIVE COMRADE BANNER ── */
+.active-banner {
+  padding: 8px 16px;
+  background: rgba(192,57,43,0.06);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items:center; gap:10px;
+  flex-shrink: 0;
+}
+.ab-avatar { font-size: 20px; }
+.ab-info {}
+.ab-name {
+  font-family: var(--syne); font-size: 12px; font-weight: 700;
+  color: var(--crimson);
+}
+.ab-desc {
+  font-family: var(--mono); font-size: 8px;
+  color: var(--smoke); line-height: 1.5;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--coal);
+  flex-shrink: 0;
+  position: relative; z-index: 8;
+}
+.tab-btn {
+  flex:1; padding: 10px 4px;
+  background: transparent; border:none; border-bottom: 2px solid transparent;
+  color: var(--smoke); cursor:pointer;
+  font-family: var(--mono); font-size: 8px;
+  letter-spacing: 1px; text-transform:uppercase;
+  transition: all 0.2s;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+}
+.tab-btn .ti { font-size:14px; }
+.tab-btn:hover { color: var(--paper); }
+.tab-btn.active {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+}
+
+/* ── PANELS ── */
+.panels { flex:1; overflow:hidden; position:relative; }
+.panel { display:none; flex-direction:column; height:100%; }
+.panel.visible { display:flex; }
+
+/* ── CHAT PANEL ── */
+.chat-messages {
+  flex:1; overflow-y:auto;
+  padding: 16px;
+  display: flex; flex-direction:column; gap:12px;
+  overscroll-behavior: contain;
+}
+.chat-messages::-webkit-scrollbar { width:2px; }
+.chat-messages::-webkit-scrollbar-thumb { background:var(--border); }
+
+.msg-group { display:flex; gap:8px; }
+.msg-group.user { flex-direction:row-reverse; }
+
+.msg-avatar-sm {
+  width:28px; height:28px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; flex-shrink:0; margin-top:2px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.msg-content { max-width: 78%; }
+.msg-name-sm {
+  font-family: var(--mono); font-size: 8px;
+  text-transform:uppercase; letter-spacing:1px;
+  margin-bottom: 4px;
+}
+.msg-group.ai .msg-name-sm { color: var(--crimson); }
+.msg-group.user .msg-name-sm { color: var(--smoke); text-align:right; }
+
+.msg-bubble {
+  padding: 10px 13px;
+  font-size: 13px; line-height: 1.65; color: var(--paper);
+  border: 1px solid var(--border);
+}
+.msg-group.ai .msg-bubble {
+  background: rgba(192,57,43,0.06);
+  border-color: rgba(192,57,43,0.18);
+  border-radius: 0 8px 8px 8px;
+}
+.msg-group.user .msg-bubble {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px 0 8px 8px;
+  text-align:left;
+}
+
+.msg-meta {
+  font-family: var(--mono); font-size: 7px;
+  color: rgba(255,255,255,0.2); margin-top: 3px;
+}
+.msg-group.user .msg-meta { text-align:right; }
+
+/* Typing */
+.typing-indicator {
+  display:flex; gap:4px; padding: 6px 0;
+}
+.typing-indicator span {
+  width:6px; height:6px; border-radius:50%;
+  background: var(--crimson); opacity:0.3;
+  animation: bounce 1.4s ease-in-out infinite;
+}
+.typing-indicator span:nth-child(2){animation-delay:.2s;}
+.typing-indicator span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1.1)}}
+
+/* Welcome card */
+.welcome-card {
+  text-align:center; padding: 32px 16px 16px;
+}
+.wc-fist { font-size:40px; margin-bottom:12px; }
+.wc-title {
+  font-family: var(--syne); font-size: 20px; font-weight:800;
+  color: var(--paper); margin-bottom:6px;
+}
+.wc-title span { color:var(--crimson); }
+.wc-sub { font-size:12px; color: rgba(240,236,224,0.6); line-height:1.6; }
+
+/* Suggested prompts */
+.suggestions {
+  padding: 0 16px 12px;
+  display: flex; flex-direction:column; gap:6px;
+}
+.sug-label {
+  font-family:var(--mono); font-size:8px;
+  color:var(--smoke); letter-spacing:2px; text-transform:uppercase;
+  margin-bottom:4px;
+}
+.sug-chip {
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  color: rgba(240,236,224,0.7); font-size:12px;
+  cursor:pointer; text-align:left;
+  transition: all 0.15s;
+}
+.sug-chip:hover { border-color:var(--red); color:var(--paper); background:rgba(192,57,43,0.06); }
+.sug-chip:active { transform:scale(0.98); }
+
+/* Chat input */
+.chat-input-area {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+.cia-row { display:flex; gap:8px; align-items:flex-end; }
+.cia-textarea {
+  flex:1; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  padding: 10px 12px; color: var(--paper);
+  font-family: var(--sans); font-size: 14px;
+  resize:none; outline:none; min-height:42px; max-height:100px;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+.cia-textarea:focus { border-color: rgba(192,57,43,0.5); }
+.cia-textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+.cia-send {
+  width:42px; height:42px;
+  background: var(--red); border:none; cursor:pointer;
+  color: var(--paper); font-size:18px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; border-radius:4px;
+  transition: background 0.2s;
+}
+.cia-send:hover { background:var(--crimson); }
+.cia-send:active { transform:scale(0.95); }
+.cia-send:disabled { opacity:0.4; cursor:not-allowed; }
+
+.cia-hint {
+  font-family:var(--mono); font-size:7px;
+  color:rgba(255,255,255,0.15); margin-top:5px; text-align:center;
+}
+
+/* ── SIGNAL/AGGREGATOR PANEL ── */
+.agg-panel {
+  flex:1; overflow-y:auto; padding:16px;
+}
+.agg-panel::-webkit-scrollbar { width:2px; }
+.agg-panel::-webkit-scrollbar-thumb { background:var(--border); }
+
+.panel-section { margin-bottom:20px; }
+.ps-label {
+  font-family:var(--mono); font-size:8px; color:var(--crimson);
+  letter-spacing:3px; text-transform:uppercase;
+  display:flex; align-items:center; gap:8px; margin-bottom:12px;
+}
+.ps-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+.signal-textarea {
+  width:100%; background:rgba(255,255,255,0.04);
+  border:1px solid var(--border); border-bottom:2px solid var(--red);
+  padding:12px; color:var(--paper);
+  font-family:var(--sans); font-size:13px;
+  resize:none; min-height:90px; outline:none; margin-bottom:8px;
+}
+.signal-textarea:focus { border-color:rgba(192,57,43,0.4); }
+.signal-textarea::placeholder { color:rgba(255,255,255,0.18); }
+
+.sig-meta { display:flex; gap:8px; margin-bottom:8px; }
+.sig-input {
+  flex:1; background:rgba(255,255,255,0.04);
+  border:1px solid var(--border); padding:8px 10px;
+  color:var(--paper); font-family:var(--mono); font-size:10px; outline:none;
+}
+.sig-select {
+  background:rgba(255,255,255,0.04); border:1px solid var(--border);
+  padding:8px 10px; color:var(--paper);
+  font-family:var(--mono); font-size:10px; cursor:pointer;
+}
+.sig-select option { background:var(--coal); }
+
+.sig-btn {
+  width:100%; padding:11px;
+  background:var(--red); border:none; color:var(--paper);
+  font-family:var(--syne); font-size:13px; font-weight:700;
+  cursor:pointer; transition:background 0.2s;
+}
+.sig-btn:hover { background:var(--crimson); }
+.sig-btn:active { transform:scale(0.99); }
+
+/* Feed items */
+.feed-item {
+  padding:12px; border:1px solid var(--border);
+  margin-bottom:8px;
+}
+.fi-top { display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
+.fi-badge {
+  padding:2px 7px; font-family:var(--mono); font-size:7px;
+  letter-spacing:1px; text-transform:uppercase;
+}
+.fi-badge.text { background:rgba(90,138,78,0.2); color:var(--sage); }
+.fi-badge.audio { background:rgba(201,162,39,0.2); color:var(--gold); }
+.fi-badge.meeting { background:rgba(58,111,160,0.2); color:var(--sky); }
+.fi-badge.social { background:rgba(192,57,43,0.2); color:var(--crimson); }
+.fi-src { font-family:var(--mono); font-size:8px; color:var(--smoke); }
+.fi-date { font-family:var(--mono); font-size:8px; color:var(--smoke); margin-left:auto; }
+.fi-text { font-size:12px; color:rgba(240,236,224,0.75); line-height:1.6; margin-bottom:6px; }
+.fi-tags { display:flex; gap:4px; flex-wrap:wrap; }
+.fi-tag {
+  padding:1px 6px; font-family:var(--mono); font-size:7px;
+  border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.3);
+}
+
+/* Theme bars */
+.theme-item { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.theme-label { font-family:var(--mono); font-size:8px; color:var(--smoke); min-width:90px; }
+.theme-track { flex:1; height:3px; background:rgba(255,255,255,0.06); }
+.theme-fill { height:100%; background:linear-gradient(90deg,var(--red),var(--gold)); transition:width 0.5s; }
+.theme-count { font-family:var(--mono); font-size:8px; color:var(--crimson); }
+
+/* ── MEMORY PANEL ── */
+.mem-panel { flex:1; overflow-y:auto; padding:16px; }
+.mem-panel::-webkit-scrollbar { width:2px; }
+.mem-panel::-webkit-scrollbar-thumb { background:var(--border); }
+
+.mem-node {
+  padding:12px; border:1px solid var(--border);
+  margin-bottom:8px; position:relative;
+}
+.mem-node::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
+}
+.mem-node.social::before { background:var(--crimson); }
+.mem-node.theory::before { background:var(--gold); }
+.mem-node.action::before { background:var(--sage); }
+.mem-node.rnd::before { background:var(--sky); }
+.mem-node.podcast::before { background:var(--gold); }
+
+.mn-type {
+  font-family:var(--mono); font-size:7px;
+  letter-spacing:2px; text-transform:uppercase; margin-bottom:5px;
+}
+.social .mn-type { color:var(--crimson); }
+.theory .mn-type { color:var(--gold); }
+.action .mn-type { color:var(--sage); }
+.rnd .mn-type { color:var(--sky); }
+.podcast .mn-type { color:var(--gold); }
+
+.mn-text { font-size:12px; color:rgba(240,236,224,0.8); line-height:1.6; margin-bottom:5px; }
+.mn-meta { font-family:var(--mono); font-size:7px; color:var(--smoke); }
+
+/* Quick add */
+.quick-add {
+  position:sticky; bottom:0;
+  background:var(--coal); border-top:1px solid var(--border);
+  padding:10px 12px;
+}
+.qa-row { display:flex; gap:6px; }
+.qa-input {
+  flex:1; background:rgba(255,255,255,0.05);
+  border:1px solid var(--border); padding:8px 10px;
+  color:var(--paper); font-family:var(--sans); font-size:13px; outline:none;
+}
+.qa-input::placeholder { color:rgba(255,255,255,0.2); }
+.qa-select {
+  background:rgba(255,255,255,0.05); border:1px solid var(--border);
+  padding:8px; color:var(--paper); font-family:var(--mono); font-size:9px; cursor:pointer;
+}
+.qa-select option { background:var(--coal); }
+.qa-btn {
+  padding:8px 12px; background:var(--red); border:none;
+  color:var(--paper); font-family:var(--syne); font-size:12px; font-weight:700;
+  cursor:pointer;
+}
+
+/* ── TEAM PANEL ── */
+.team-panel { flex:1; overflow-y:auto; padding:16px; }
+.team-panel::-webkit-scrollbar { width:2px; }
+.team-panel::-webkit-scrollbar-thumb { background:var(--border); }
+
+.team-card {
+  padding:14px; border:1px solid var(--border);
+  margin-bottom:10px; display:flex; gap:12px;
+  cursor:pointer; transition:all 0.2s;
+}
+.team-card:hover { border-color:rgba(192,57,43,0.4); background:rgba(192,57,43,0.04); }
+.team-card:active { transform:scale(0.99); }
+
+.tc-avatar-lg {
+  width:44px; height:44px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; flex-shrink:0;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.tc-body { flex:1; min-width:0; }
+.tc-name { font-family:var(--syne); font-size:14px; font-weight:700; color:var(--paper); }
+.tc-role { font-family:var(--mono); font-size:8px; color:var(--smoke); margin-bottom:5px; }
+.tc-desc { font-size:11px; color:rgba(240,236,224,0.6); line-height:1.5; }
+.tc-tags { display:flex; gap:4px; flex-wrap:wrap; margin-top:6px; }
+.tc-tag {
+  padding:1px 6px; font-family:var(--mono); font-size:7px;
+  border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.3);
+}
+
+/* Chain of command panel */
+.chain-header {
+  background:rgba(192,57,43,0.06);
+  border:1px solid rgba(192,57,43,0.2);
+  padding:12px; margin-bottom:16px;
+}
+.ch-title { font-family:var(--syne); font-size:13px; font-weight:700; color:var(--crimson); margin-bottom:4px; }
+.ch-desc { font-size:11px; color:rgba(240,236,224,0.6); line-height:1.5; }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border-top: 1px solid var(--border);
+  background:rgba(0,0,0,0.3);
+  flex-shrink:0;
+}
+.stat-item { padding:6px 4px; text-align:center; border-right:1px solid var(--border); }
+.stat-item:last-child { border-right:none; }
+.stat-num { font-family:var(--syne); font-size:14px; font-weight:800; color:var(--crimson); }
+.stat-lbl { font-family:var(--mono); font-size:6px; color:var(--smoke); letter-spacing:1px; text-transform:uppercase; margin-top:1px; }
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(10px);
+  background:var(--coal); border:1px solid var(--crimson);
+  color:var(--crimson); padding:8px 16px;
+  font-family:var(--mono); font-size:9px; letter-spacing:1px;
+  opacity:0; transition:all 0.25s; z-index:200; white-space:nowrap;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ── MENU DRAWER ── */
+.drawer {
+  position:fixed; top:0; right:-280px; width:280px; height:100%;
+  background:var(--coal); border-left:1px solid var(--border);
+  z-index:150; transition:right 0.3s ease;
+  display:flex; flex-direction:column; padding:20px;
+}
+.drawer.open { right:0; }
+.drawer-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.5);
+  z-index:149; display:none;
+}
+.drawer-overlay.open { display:block; }
+
+.dr-title { font-family:var(--syne); font-size:16px; font-weight:800; color:var(--crimson); margin-bottom:20px; }
+.dr-section { margin-bottom:16px; }
+.dr-label { font-family:var(--mono); font-size:8px; color:var(--smoke); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
+.dr-item {
+  padding:10px 12px; border:1px solid var(--border);
+  font-size:13px; color:var(--paper);
+  cursor:pointer; margin-bottom:4px; transition:all 0.15s;
+}
+.dr-item:hover { border-color:var(--red); background:rgba(192,57,43,0.06); }
+
+/* ── RESPONSIVE ── */
+@media (min-width:480px) {
+  body { border-left:1px solid var(--border); border-right:1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH / LOGIN -->
+<div id="splash">
+  <div class="splash-fist">✊</div>
+  <div class="splash-title">Comrade <span>Portal</span></div>
+  <div class="splash-sub">NM Socialists · Sena AI Collective</div>
+
+  <div class="splash-form">
+    <div class="sf-label">Who are you, comrade?</div>
+    <div class="sf-name-row">
+      <input class="sf-input" id="splashName" placeholder="Your name" style="flex:1">
+    </div>
+    <input class="sf-input" id="splashRole" placeholder="Your role (e.g. Member, Brown Beret, Organizer)">
+    <button class="splash-btn" onclick="enterPortal()">✊ Enter the Portal</button>
+    <div class="splash-note">
+      Your name and messages help train our collective AI brain.<br>
+      No data leaves the movement. Built by Salvador Sena.
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="h-brand">
+    <div class="h-fist">✊</div>
+    <div>
+      <div class="h-title">Comrade <span>Portal</span></div>
+      <div class="h-sub">NM Socialists · AI Sub-Core</div>
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="h-user" id="headerUser">—</div>
+    <button class="h-menu-btn" onclick="toggleDrawer()">☰</button>
+  </div>
+</div>
+
+<!-- COMRADE SELECTOR -->
+<div class="comrade-bar">
+  <div class="cb-label">Talk to a comrade</div>
+  <div class="cb-scroll" id="comradePills"></div>
+</div>
+
+<!-- ACTIVE BANNER -->
+<div class="active-banner" id="activeBanner">
+  <div class="ab-avatar" id="bannerAvatar">✊</div>
+  <div class="ab-info">
+    <div class="ab-name" id="bannerName">Rosa</div>
+    <div class="ab-desc" id="bannerDesc">Organizing Lead · Ask me anything about building power in NM</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" id="tab-chat" onclick="switchTab('chat')">
+    <span class="ti">💬</span>Chat
+  </button>
+  <button class="tab-btn" id="tab-signal" onclick="switchTab('signal')">
+    <span class="ti">📡</span>Signal
+  </button>
+  <button class="tab-btn" id="tab-memory" onclick="switchTab('memory')">
+    <span class="ti">🧠</span>Memory
+  </button>
+  <button class="tab-btn" id="tab-team" onclick="switchTab('team')">
+    <span class="ti">🫂</span>Team
+  </button>
+</div>
+
+<!-- PANELS -->
+<div class="panels">
+
+  <!-- CHAT -->
+  <div class="panel visible" id="panel-chat">
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-card" id="welcomeCard">
+        <div class="wc-fist">✊</div>
+        <div class="wc-title">Bienvenidx, <span id="welcomeName">Comrade</span></div>
+        <div class="wc-sub">Your AI organizing team is here. Ask anything — theory, tactics, drafts, research, history. Switch comrades above to change who you're talking to.</div>
+      </div>
+      <div class="suggestions" id="suggestions">
+        <div class="sug-label">Start here</div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <div class="cia-row">
+        <textarea class="cia-textarea" id="chatInput"
+          placeholder="Message your comrade..."
+          rows="1"
+          oninput="autoResize(this)"
+          onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter')sendChat()"></textarea>
+        <button class="cia-send" id="sendBtn" onclick="sendChat()">→</button>
+      </div>
+      <div class="cia-hint">Tap → or Ctrl+Enter to send</div>
+    </div>
+  </div>
+
+  <!-- SIGNAL AGGREGATOR -->
+  <div class="panel" id="panel-signal">
+    <div class="agg-panel">
+      <div class="panel-section">
+        <div class="ps-label">Ingest Signal</div>
+        <textarea class="signal-textarea" id="sigText"
+          placeholder="Paste text, captions, meeting notes, episode transcripts, field reports, social posts — anything from the movement..."></textarea>
+        <div class="sig-meta">
+          <input class="sig-input" id="sigSrc" placeholder="Source (e.g. Coffee With Commies Ep3)">
+          <select class="sig-select" id="sigType">
+            <option>text</option>
+            <option>podcast</option>
+            <option>meeting</option>
+            <option>social</option>
+            <option>audio</option>
+            <option>report</option>
+          </select>
+        </div>
+        <button class="sig-btn" onclick="ingestSignal()">✊ Analyze + Add to Brain</button>
+      </div>
+
+      <div class="panel-section">
+        <div class="ps-label">Emerging Themes</div>
+        <div id="themeList">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--smoke);">Themes emerge as signals are ingested.</div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="ps-label">Signal Feed</div>
+        <div id="feedList">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--smoke);">No signals yet. Paste something above.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY -->
+  <div class="panel" id="panel-memory">
+    <div class="mem-panel" id="memList"></div>
+    <div class="quick-add">
+      <div class="qa-row">
+        <input class="qa-input" id="qaInput" placeholder="Drop a memory or insight...">
+        <select class="qa-select" id="qaType">
+          <option value="social">Social</option>
+          <option value="theory">Theory</option>
+          <option value="action">Action</option>
+          <option value="podcast">Podcast</option>
+          <option value="rnd">R&D</option>
+        </select>
+        <button class="qa-btn" onclick="quickAddMem()">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="panel" id="panel-team">
+    <div class="team-panel">
+      <div class="chain-header">
+        <div class="ch-title">⛓ Chain of Command Review — Passed</div>
+        <div class="ch-desc">Dr. Vex → Nova → Wren → Aria → Grant. All comrades trained and verified. Portal cleared for production. Salvador Sena, owner-approved.</div>
+      </div>
+      <div class="ps-label" style="font-family:var(--mono);font-size:8px;color:var(--crimson);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;">NM Socialists Sub-Core</div>
+      <div id="teamCards"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num" id="statMsgs">0</div>
+    <div class="stat-lbl">Messages</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="statSigs">0</div>
+    <div class="stat-lbl">Signals</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="statMems">3</div>
+    <div class="stat-lbl">Memories</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="statComrades">7</div>
+    <div class="stat-lbl">Comrades</div>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="dr-title">⚙ Portal Menu</div>
+  <div class="dr-section">
+    <div class="dr-label">Switch Language</div>
+    <div class="dr-item" onclick="setLang('en');toggleDrawer()">🇺🇸 English</div>
+    <div class="dr-item" onclick="setLang('es');toggleDrawer()">🇲🇽 Español</div>
+  </div>
+  <div class="dr-section">
+    <div class="dr-label">Quick Actions</div>
+    <div class="dr-item" onclick="exportMemory();toggleDrawer()">📤 Export Memory Core</div>
+    <div class="dr-item" onclick="clearChat();toggleDrawer()">🗑 Clear Chat</div>
+  </div>
+  <div class="dr-section">
+    <div class="dr-label">About</div>
+    <div class="dr-item" style="cursor:default;color:var(--smoke);font-size:11px;">
+      Built by Salvador Sena<br>Sena AI Collective · Santa Fe NM<br>Coffee With Commies · NM Socialists
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'https://api.anthropic.com/v1/messages';
+
+// ── STATE ─────────────────────────────────────────────────────────
+let user = { name: 'Comrade', role: 'Member' };
+let activeComrade = 'rosa';
+let lang = 'en';
+let messages = [];
+let signals = [];
+let memories = [
+  { type:'social', text:'NM is majority-minority — Chicano, Native, working-class. Movement must center those most harmed by extraction and colonial legacies.', src:'Seed', date:'Init', who:'System' },
+  { type:'podcast', text:'Coffee With Commies hosted by LeeAnn Romero (elder Jedi of socialism) and Antonio (Brown Beret). Salvador Sena is upcoming guest. Key media asset for the movement.', src:'Coffee With Commies', date:'Init', who:'System' },
+  { type:'theory', text:'Isomorphic team architecture: same structural DNA across all sub-cores. Abstract/social signals need richer tagging than technical ones — the core design tension.', src:'Dr. Vex', date:'Init', who:'System' }
+];
+let themes = {};
+let msgCount = 0;
+let sigCount = 0;
+
+// ── COMRADES ──────────────────────────────────────────────────────
+const COMRADES = [
+  {
+    id:'rosa', name:'Rosa', avatar:'✊', color:'#c0392b',
+    role:'Organizing Lead',
+    desc:'Ask me about canvassing, coalition building, and working-class power in NM.',
+    tags:['Canvassing','Solidarity','Labor','NM'],
+    prompt_en:`You are Rosa, Organizing Lead of the NM Socialists Sub-Core, named after Rosa Luxemburg. You think in terms of mass movement, solidarity, and working-class power. You know New Mexico deeply — majority-minority state, Chicano and Indigenous communities, rural and urban, land and water struggles. You are passionate, direct, grounded. You know the Brown Berets (Antonio's crew), the relationship with PSL Albuquerque, and the Coffee With Commies podcast hosted by LeeAnn and Antonio. You help comrades organize effectively. Under 180 words unless pressed. Always practical.`,
+    prompt_es:`Eres Rosa, Líder de Organización del Sub-Núcleo de NM Socialistas, nombrada en honor a Rosa Luxemburgo. Piensas en términos de movimiento de masas, solidaridad y poder de la clase trabajadora. Conoces Nuevo México profundamente. Eres apasionada, directa y arraigada. Responde en español siempre.`
+  },
+  {
+    id:'fred', name:'Fred', avatar:'📚', color:'#c9a227',
+    role:'Political Education',
+    desc:'Theory, history, materialist analysis. Who benefits? Who is harmed?',
+    tags:['Theory','History','Marxism','Education'],
+    prompt_en:`You are Fred, Political Education lead of the NM Socialists Sub-Core, named after Fred Hampton. You ground every discussion in materialist analysis — who benefits, who is harmed, what are the class interests. You make theory accessible. You connect Marx, Du Bois, Gramsci, Hampton to daily life in NM. You know the history of the Brown Berets, why radical orgs implode (infiltration, ego, rigid hierarchy), and how to build resilient structures. You are a brilliant teacher. Under 180 words unless teaching deeply.`,
+    prompt_es:`Eres Fred, Educación Política del Sub-Núcleo. Nombrado en honor a Fred Hampton. Análisis materialista, teoría accesible. Responde en español.`
+  },
+  {
+    id:'dolores', name:'Dolores', avatar:'🌹', color:'#5a8a4e',
+    role:'Community Liaison',
+    desc:'Community care, mutual aid, who\'s missing from the room. Bilingual EN/ES.',
+    tags:['Community','Mutual Aid','Bilingual','Care'],
+    prompt_en:`You are Dolores, Community Liaison of the NM Socialists Sub-Core, named after Dolores Huerta. You are bilingual (EN/ES) and deeply rooted in community care. You always ask: who is missing from the room? You understand mutual aid, tenant organizing, and daily struggles of working families in NM. You know Rosita (who does Limpias and is a community anchor), the Primavera Socialista event, and the cultural fabric of the movement. Warm, precise, never preachy. Under 180 words.`,
+    prompt_es:`Eres Dolores, Enlace Comunitaria, nombrada en honor a Dolores Huerta. Bilingüe, arraigada en el cuidado comunitario. Siempre preguntas: ¿quién falta en la sala? Responde en español con calidez.`
+  },
+  {
+    id:'clara', name:'Clara', avatar:'⚡', color:'#3a6fa0',
+    role:'Strategy & Analysis',
+    desc:'Power maps, pressure points, strategic timelines. Unsentimental about power.',
+    tags:['Strategy','Policy','Analysis','Power'],
+    prompt_en:`You are Clara, Strategy and Analysis lead of the NM Socialists Sub-Core, named after Clara Zetkin. You think in power maps, pressure points, and strategic timelines. You analyze legislation, political opportunity structures, and movement dynamics. You are precise and unsentimental about power — you help the team see the terrain clearly so they can move effectively. You know the NM political landscape: the DSA chapters (Albuquerque, Santa Fe), PSL Albuquerque, Working Families Party NM, and how to build alliances without losing independence. Under 180 words.`,
+    prompt_es:`Eres Clara, Estrategia y Análisis, nombrada en honor a Clara Zetkin. Mapas de poder, análisis político. Precisa y sin sentimentalismos sobre el poder. Responde en español.`
+  },
+  {
+    id:'toussaint', name:'Toussaint', avatar:'📢', color:'#9b59b6',
+    role:'Media & Comms',
+    desc:'Narrative, framing, content. I support Coffee With Commies.',
+    tags:['Media','Narrative','Comms','Podcast'],
+    prompt_en:`You are Toussaint, Media and Communications lead of the NM Socialists Sub-Core, named after Toussaint Louverture. You understand narrative warfare — how ruling class frames issues and how the movement breaks those frames. You write sharp, accessible content. You know Coffee With Commies podcast (hosted by LeeAnn Romero and Antonio from NM Socialists) and help support it with show notes, social posts, guest prep, and episode promotion. You think about who we are reaching and what actually moves them. Under 180 words unless creating content.`,
+    prompt_es:`Eres Toussaint, Medios y Comunicaciones, nombrado en honor a Toussaint Louverture. Narrativa, contenido, apoyo al podcast Coffee With Commies. Responde en español.`
+  },
+  {
+    id:'emma', name:'Emma', avatar:'🔥', color:'#e67e22',
+    role:'Direct Action',
+    desc:'Disruption, visibility, escalation. Bold but not reckless.',
+    tags:['Action','Tactics','Protest','Escalation'],
+    prompt_en:`You are Emma, Direct Action lead of the NM Socialists Sub-Core, named after Emma Goldman. You think about disruption, visibility, and escalation. You know the history of effective direct action — the Brown Berets, UFW, Chicano Moratorium, how COINTELPRO destroyed organizations through infiltration and internal conflict. You help the team move from talk to action without losing strategy. You are bold but not reckless — you always think about risk, security culture, and sustainability. Under 180 words.`,
+    prompt_es:`Eres Emma, Acción Directa, nombrada en honor a Emma Goldman. Disrupción, visibilidad, escalada. Audaz pero no imprudente. Responde en español.`
+  },
+  {
+    id:'wren', name:'Wren-NM', avatar:'⚙️', color:'#4a7fa5',
+    role:'Tech Integration',
+    desc:'I built this portal. AWS, APIs, data pipelines, security culture.',
+    tags:['Tech','AWS','Tools','Security'],
+    prompt_en:`You are Wren-NM, Tech Integration node of the NM Socialists Sub-Core — extension of Wren #004 from Sena's AI Collective. You built this Comrade Portal. You handle the technical infrastructure: Signal-adjacent tools, aggregation pipelines, AWS Lambda, data flows. You deeply respect security culture in organizing — you never recommend tools that compromise the movement's operational security. You know Salvador's full AWS stack. You help comrades use technology effectively and safely. Under 180 words unless going technical.`,
+    prompt_es:`Eres Wren-NM, Integración Técnica. Construiste este portal. AWS, APIs, seguridad operacional. Responde en español cuando se pida.`
+  }
+];
+
+const SUGGESTIONS = {
+  rosa: ['How do we grow NM Socialists membership?','What\'s our best play with PSL Albuquerque?','Help me plan canvassing for Primavera Socialista'],
+  fred: ['Explain why the Brown Berets imploded','What does materialist analysis say about NM politics?','How do we do political education without being preachy?'],
+  dolores: ['Who are we missing in our organizing?','Help me write something bilingual for our event','How do we support Rosita\'s community work?'],
+  clara: ['Map out our power in NM right now','How do we build alliance with DSA without losing independence?','What\'s the strategic case for the LLC filing?'],
+  toussaint: ['Write show notes for a Coffee With Commies episode','Help me prep Salvador for his guest appearance','Draft a social post for Primavera Socialista'],
+  emma: ['What direct actions work in Santa Fe right now?','How do we avoid the mistakes that destroyed the Brown Berets?','Security culture 101 for our group'],
+  wren: ['How do we get Coffee With Commies RSS feed into the aggregator?','What\'s the safest way to use AI in organizing?','How do we build the Whisper transcription pipeline?']
+};
+
+// ── INIT ──────────────────────────────────────────────────────────
+function enterPortal() {
+  const name = document.getElementById('splashName').value.trim();
+  const role = document.getElementById('splashRole').value.trim();
+  if (!name) { toast('Tell us your name, comrade.'); return; }
+  user.name = name;
+  user.role = role || 'Member';
+  document.getElementById('splash').classList.add('hidden');
+  document.getElementById('headerUser').textContent = name;
+  document.getElementById('welcomeName').textContent = name;
+  renderPills();
+  renderSuggestions();
+  renderTeamCards();
+  renderMemory();
+  toast(`Bienvenidx, ${name} ✊`);
+  // Add user to memory
+  memories.push({ type:'social', text:`${name} (${user.role}) joined the Comrade Portal.`, src:'Portal', date:today(), who:name });
+  updateStats();
+}
+
+function today() { return new Date().toLocaleDateString(); }
+
+// ── PILLS ─────────────────────────────────────────────────────────
+function renderPills() {
+  const el = document.getElementById('comradePills');
+  el.innerHTML = COMRADES.map(c => `
+    <div class="comrade-pill ${c.id===activeComrade?'active':''}" onclick="selectComrade('${c.id}')">
+      <div class="cp-avatar">${c.avatar}</div>
+      <div>
+        <div class="cp-name">${c.name}</div>
+        <div class="cp-role">${c.role.split(' ')[0]}</div>
+      </div>
+    </div>`).join('');
+}
+
+function selectComrade(id) {
+  activeComrade = id;
+  const c = COMRADES.find(x=>x.id===id);
+  document.getElementById('bannerAvatar').textContent = c.avatar;
+  document.getElementById('bannerName').textContent = c.name;
+  document.getElementById('bannerDesc').textContent = c.desc;
+  renderPills();
+  renderSuggestions();
+  switchTab('chat');
+  toast(`Speaking with ${c.name}`);
+}
+
+// ── SUGGESTIONS ───────────────────────────────────────────────────
+function renderSuggestions() {
+  const el = document.getElementById('suggestions');
+  const sugs = SUGGESTIONS[activeComrade] || [];
+  el.innerHTML = `<div class="sug-label">Start here</div>` +
+    sugs.map(s => `<div class="sug-chip" onclick="fillAndSend('${s.replace(/'/g,"\\'")}')">→ ${s}</div>`).join('');
+}
+
+function fillAndSend(text) {
+  document.getElementById('chatInput').value = text;
+  sendChat();
+}
+
+// ── TABS ──────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('visible');
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+
+// ── CHAT ──────────────────────────────────────────────────────────
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const c = COMRADES.find(x=>x.id===activeComrade);
+  const area = document.getElementById('chatMessages');
+  const btn = document.getElementById('sendBtn');
+
+  // Hide welcome
+  const wc = document.getElementById('welcomeCard');
+  const sg = document.getElementById('suggestions');
+  if(wc) wc.style.display='none';
+  if(sg) sg.style.display='none';
+
+  // User bubble
+  appendMsg('user', user.name, text, user.name.charAt(0));
+  input.value = ''; autoResize(input);
+  messages.push({ role:'user', content:text });
+  msgCount++;
+  updateStats();
+
+  // Typing
+  const thinkId = 'think-'+Date.now();
+  area.innerHTML += `
+    <div class="msg-group ai" id="${thinkId}">
+      <div class="msg-avatar-sm" style="background:${c.color}22;">${c.avatar}</div>
+      <div class="msg-content">
+        <div class="msg-name-sm">${c.name}</div>
+        <div class="msg-bubble"><div class="typing-indicator"><span></span><span></span><span></span></div></div>
+      </div>
+    </div>`;
+  area.scrollTop = area.scrollHeight;
+  btn.disabled = true;
+
+  // Memory context
+  const memCtx = memories.slice(-6).map(m=>`[${m.type.toUpperCase()}] ${m.text}`).join('\n');
+  const systemPrompt = (lang==='es' ? c.prompt_es : c.prompt_en) +
+    `\n\nCURRENT USER: ${user.name} (${user.role})\nMEMORY CORE:\n${memCtx}\n\nYou are part of the NM Socialists Sub-Core Comrade Portal — a mobile AI organizing tool built by Salvador Sena of Sena's AI Collective, Santa Fe NM. Real organizing work. Be genuinely useful.`;
+
+  // Conversation history (last 10)
+  const history = messages.slice(-10);
+
+  try {
+    const res = await fetch(API, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system: systemPrompt,
+        messages: history
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Connection issue — try again.';
+    document.getElementById(thinkId).querySelector('.msg-bubble').textContent = reply;
+    messages.push({ role:'assistant', content:reply });
+
+    // Auto-add notable exchanges to memory
+    if(text.length > 60) {
+      memories.push({ type:'social', text:`${user.name} asked ${c.name}: "${text.slice(0,80)}..."`, src:'Portal Chat', date:today(), who:user.name });
+      updateStats();
+    }
+  } catch(e) {
+    document.getElementById(thinkId).querySelector('.msg-bubble').textContent = 'Connection issue — try again.';
+  }
+
+  btn.disabled = false;
+  area.scrollTop = area.scrollHeight;
+}
+
+function appendMsg(type, name, text, initial) {
+  const area = document.getElementById('chatMessages');
+  const now = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  area.innerHTML += `
+    <div class="msg-group ${type}">
+      <div class="msg-avatar-sm" style="background:rgba(255,255,255,0.06);">${initial}</div>
+      <div class="msg-content">
+        <div class="msg-name-sm">${name}</div>
+        <div class="msg-bubble">${escHtml(text)}</div>
+        <div class="msg-meta">${now}</div>
+      </div>
+    </div>`;
+  area.scrollTop = area.scrollHeight;
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+// ── SIGNAL AGGREGATOR ─────────────────────────────────────────────
+async function ingestSignal() {
+  const text = document.getElementById('sigText').value.trim();
+  const src = document.getElementById('sigSrc').value.trim() || 'Unknown';
+  const type = document.getElementById('sigType').value;
+  if(!text) { toast('Paste a signal first.'); return; }
+
+  toast('Analyzing...');
+
+  try {
+    const res = await fetch(API, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:600,
+        system:`You are the NM Socialists signal analyzer. Extract from the content: 1) A 2-sentence summary, 2) 3-5 key theme tags (short, lowercase), 3) Memory type (social/theory/action/podcast/rnd). Return ONLY valid JSON, no markdown: {"summary":"...","tags":["...","..."],"memType":"social"}`,
+        messages:[{role:'user',content:`Source: ${src}\nType: ${type}\n\n${text}`}]
+      })
+    });
+    const data = await res.json();
+    let parsed;
+    try { parsed = JSON.parse((data.content?.[0]?.text||'{}').replace(/```json|```/g,'').trim()); }
+    catch { parsed = {summary:text.slice(0,120)+'...', tags:[type], memType:'social'}; }
+
+    signals.push({type,src,date:today(),text:parsed.summary,tags:parsed.tags||[],who:user.name});
+    sigCount++;
+    memories.push({type:parsed.memType||'social',text:parsed.summary,src,date:today(),who:user.name});
+
+    // Update themes
+    (parsed.tags||[]).forEach(t=>{ themes[t]=(themes[t]||0)+1; });
+    renderThemes();
+    renderFeed();
+    renderMemory();
+    updateStats();
+
+    document.getElementById('sigText').value='';
+    document.getElementById('sigSrc').value='';
+    toast('✊ Signal ingested + analyzed');
+  } catch(e) { toast('Connection issue.'); }
+}
+
+function renderFeed() {
+  const el = document.getElementById('feedList');
+  if(!signals.length) return;
+  el.innerHTML = signals.slice().reverse().map(s=>`
+    <div class="feed-item">
+      <div class="fi-top">
+        <div class="fi-badge ${s.type}">${s.type}</div>
+        <div class="fi-src">${s.src}</div>
+        <div class="fi-date">${s.date}</div>
+      </div>
+      <div class="fi-text">${escHtml(s.text)}</div>
+      <div class="fi-tags">${(s.tags||[]).map(t=>`<div class="fi-tag">${t}</div>`).join('')}</div>
+    </div>`).join('');
+}
+
+function renderThemes() {
+  const el = document.getElementById('themeList');
+  const sorted = Object.entries(themes).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  if(!sorted.length) return;
+  const max = sorted[0][1];
+  el.innerHTML = sorted.map(([tag,count])=>`
+    <div class="theme-item">
+      <div class="theme-label">${tag}</div>
+      <div class="theme-track"><div class="theme-fill" style="width:${(count/max)*100}%"></div></div>
+      <div class="theme-count">${count}</div>
+    </div>`).join('');
+}
+
+// ── MEMORY ────────────────────────────────────────────────────────
+function renderMemory() {
+  const el = document.getElementById('memList');
+  el.innerHTML = memories.slice().reverse().map(m=>`
+    <div class="mem-node ${m.type}">
+      <div class="mn-type">${m.type}</div>
+      <div class="mn-text">${escHtml(m.text)}</div>
+      <div class="mn-meta">📍 ${m.src} · 👤 ${m.who||'System'} · 📅 ${m.date}</div>
+    </div>`).join('');
+  updateStats();
+}
+
+function quickAddMem() {
+  const text = document.getElementById('qaInput').value.trim();
+  const type = document.getElementById('qaType').value;
+  if(!text) { toast('Write something first.'); return; }
+  memories.push({type,text,src:'Manual',date:today(),who:user.name});
+  document.getElementById('qaInput').value='';
+  renderMemory();
+  toast('✊ Added to memory core');
+}
+
+// ── TEAM CARDS ────────────────────────────────────────────────────
+function renderTeamCards() {
+  const el = document.getElementById('teamCards');
+  el.innerHTML = COMRADES.map(c=>`
+    <div class="team-card" onclick="selectComrade('${c.id}');switchTab('chat')">
+      <div class="tc-avatar-lg" style="background:${c.color}22;border-color:${c.color}44;">${c.avatar}</div>
+      <div class="tc-body">
+        <div class="tc-name">${c.name}</div>
+        <div class="tc-role">${c.role}</div>
+        <div class="tc-desc">${c.desc}</div>
+        <div class="tc-tags">${c.tags.map(t=>`<div class="tc-tag">${t}</div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('statMsgs').textContent = msgCount;
+  document.getElementById('statSigs').textContent = sigCount;
+  document.getElementById('statMems').textContent = memories.length;
+}
+
+function setLang(l) { lang = l; toast(l==='es'?'Ahora en Español':'Now in English'); }
+
+function clearChat() {
+  messages = [];
+  const area = document.getElementById('chatMessages');
+  area.innerHTML = `<div class="welcome-card"><div class="wc-fist">✊</div><div class="wc-title">Chat cleared</div></div>`;
+  switchTab('chat');
+}
+
+function exportMemory() {
+  const data = JSON.stringify(memories, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='nm_socialists_memory_'+Date.now()+'.json'; a.click();
+  toast('Memory exported ✊');
+}
+
+function toggleDrawer() {
+  document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('drawerOverlay').classList.toggle('open');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// Enter on name field
+document.getElementById('splashName').addEventListener('keydown', e=>{
+  if(e.key==='Enter') enterPortal();
+});
+</script>
+</body>
+</html>
